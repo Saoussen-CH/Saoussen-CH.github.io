@@ -1,7 +1,10 @@
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Calendar, Mic, Presentation, ExternalLink, ChevronDown } from 'lucide-react';
-import { talks } from '../data';
+import { talks as allTalks } from '../data';
+
+// Entries without any session yet stay in the data file but are hidden here
+const talks = allTalks.filter((t) => t.sessions.length > 0);
 
 export function Talks() {
   const ref = useRef(null);
